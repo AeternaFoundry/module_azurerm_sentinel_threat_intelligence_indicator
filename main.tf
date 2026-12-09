@@ -44,5 +44,15 @@ resource "azurerm_sentinel_threat_intelligence_indicator" "sentinel_threat_intel
       name = kill_chain_phase.value.name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
