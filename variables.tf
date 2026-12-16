@@ -45,16 +45,16 @@ EOT
     source              = string
     validate_from_utc   = string
     workspace_id        = string
-    tags                = optional(list(string))
-    revoked             = optional(bool)
-    pattern_version     = optional(string)
-    object_marking_refs = optional(list(string))
+    confidence          = optional(number)
+    created_by          = optional(string)
     description         = optional(string)
     extension           = optional(string)
-    threat_types        = optional(list(string))
-    created_by          = optional(string)
-    confidence          = optional(number)
     language            = optional(string)
+    object_marking_refs = optional(list(string))
+    pattern_version     = optional(string)
+    revoked             = optional(bool)
+    tags                = optional(list(string))
+    threat_types        = optional(list(string))
     validate_until_utc  = optional(string)
     external_reference = optional(list(object({
       description = optional(string)
@@ -195,7 +195,7 @@ EOT
         contains(["domain-name", "file", "ipv4-addr", "ipv6-addr", "url"], v.pattern_type)
       )
     ])
-    error_message = "must be one of: domain-name, file, ipv4-addr, ipv6-addr, url"
+    error_message = "must be one of: \"domain-name\", \"file\", \"ipv4-addr\", \"ipv6-addr\", \"url\""
   }
   validation {
     condition = alltrue([

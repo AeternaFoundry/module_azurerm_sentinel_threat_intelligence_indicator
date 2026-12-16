@@ -7,16 +7,16 @@ resource "azurerm_sentinel_threat_intelligence_indicator" "sentinel_threat_intel
   source              = each.value.source
   validate_from_utc   = each.value.validate_from_utc
   workspace_id        = each.value.workspace_id
-  tags                = each.value.tags
-  revoked             = each.value.revoked
-  pattern_version     = each.value.pattern_version
-  object_marking_refs = each.value.object_marking_refs
+  confidence          = each.value.confidence
+  created_by          = each.value.created_by
   description         = each.value.description
   extension           = each.value.extension
-  threat_types        = each.value.threat_types
-  created_by          = each.value.created_by
-  confidence          = each.value.confidence
   language            = each.value.language
+  object_marking_refs = each.value.object_marking_refs
+  pattern_version     = each.value.pattern_version
+  revoked             = each.value.revoked
+  tags                = each.value.tags
+  threat_types        = each.value.threat_types
   validate_until_utc  = each.value.validate_until_utc
 
   dynamic "external_reference" {
